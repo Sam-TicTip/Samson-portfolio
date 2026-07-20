@@ -134,8 +134,10 @@ def owner_html(name: str, email: str, subject: str, message: str) -> str:
 </html>"""
 
 
-@app.route("/api/send-email", methods=["POST", "OPTIONS"])
+@app.route("/", methods=["POST", "OPTIONS"])
 @app.route("/send-email", methods=["POST", "OPTIONS"])
+@app.route("/api/send_email", methods=["POST", "OPTIONS"])
+@app.route("/api/send-email", methods=["POST", "OPTIONS"])
 def handle_contact():
     if request.method == "OPTIONS":
         return jsonify({"ok": True}), 200
@@ -177,7 +179,6 @@ def handle_contact():
     return jsonify({"ok": True, "message": "Emails sent successfully."})
 
 
-@app.route("/api/health", methods=["GET"])
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({"status": "ok", "server": "Samson Portfolio Email Backend on Vercel"})

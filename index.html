@@ -46,7 +46,7 @@
             --accent-a: #F2B84B;
             --accent-r: #F87171;
             --tr: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --hero-outline: rgba(255, 255, 255, 0.25);
+            --hero-outline: #60241E;
         }
 
         html {
@@ -271,6 +271,90 @@
             position: relative;
             overflow: hidden;
             border-bottom: 1px solid var(--border);
+        }
+
+        /* ─── HERO CUTOUT AVATAR ─────────────────────────────── */
+        .hero-avatar-wrapper {
+            position: absolute;
+            top: clamp(60px, 12vh, 120px);
+            right: clamp(1.5rem, 6vw, 6rem);
+            z-index: 10;
+            width: clamp(260px, 32vw, 450px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: auto;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .hero-avatar-wrapper:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .hero-avatar-img {
+            width: 100%;
+            height: auto;
+            max-height: clamp(300px, 46vh, 520px);
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8));
+            transition: filter 0.4s ease;
+        }
+
+        .hero-avatar-wrapper:hover .hero-avatar-img {
+            filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 25px rgba(155, 123, 255, 0.25));
+        }
+
+        .hero-avatar-badge {
+            margin-top: -1.2rem;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 99px;
+            padding: 0.35rem 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            z-index: 12;
+            transition: all var(--tr);
+        }
+
+        body.light-mode .hero-avatar-img {
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+        }
+
+        body.light-mode .hero-avatar-wrapper:hover .hero-avatar-img {
+            filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 20px rgba(43, 92, 191, 0.18));
+        }
+
+        body.light-mode .hero-avatar-badge {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(0, 0, 0, 0.12);
+            color: #111;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        @media(max-width: 1024px) {
+            .hero-avatar-wrapper {
+                width: clamp(200px, 32vw, 300px);
+                right: 1rem;
+                top: clamp(40px, 8vh, 90px);
+            }
+        }
+
+        @media(max-width: 768px) {
+            .hero-avatar-wrapper {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 220px;
+                margin: 1.5rem auto 0;
+            }
         }
 
         .hero-giant {
@@ -1954,166 +2038,297 @@
             transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ─── RESPONSIVE ──────────────────────────────────────── */
-        @media(max-width:1024px) {
+        /* ─── RESPONSIVE BREAKPOINTS SYSTEM ──────────────────── */
 
-            .about-grid,
-            .contact-grid {
-                grid-template-columns: 1fr
+        /* 📱 MOBILE (SMALL): 320px to 640px */
+        @media (max-width: 640px) {
+            html {
+                font-size: 15px;
             }
 
-            .bento-grid {
-                grid-template-columns: 1fr 1fr
+            .container {
+                padding: 0 1.25rem;
             }
 
-            .bento-tile.span2 {
-                grid-column: span 1
+            #topbar {
+                padding: 0 0.85rem;
+                height: 48px;
             }
 
-            .rook-grid {
-                grid-template-columns: repeat(2, 1fr)
+            .topbar-name {
+                font-size: 0.65rem;
+                max-width: 170px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
 
-            .ach-grid {
-                grid-template-columns: repeat(2, 1fr)
+            .topbar-right {
+                gap: 0.5rem;
             }
 
-            .cert-grid {
-                grid-template-columns: repeat(2, 1fr)
+            .topbar-link {
+                font-size: 0.62rem;
+                padding: 0.2rem 0.5rem;
             }
 
-            .why-grid {
-                grid-template-columns: 1fr
+            #hero {
+                padding-top: 56px;
+                min-height: auto;
+                justify-content: flex-start;
             }
 
-            .roadmap {
-                grid-template-columns: 1fr
-            }
-
-            .proj-header-row,
-            .proj-row {
-                grid-template-columns: 2fr 1.2fr 1fr
-            }
-
-            .proj-row>:last-child,
-            .proj-header-row>:last-child {
-                display: none
-            }
-        }
-
-        @media(max-width:768px) {
             .hero-giant {
-                font-size: clamp(3rem, 12vw, 8rem)
+                font-size: clamp(2.8rem, 13vw, 5.5rem);
+                padding: 0 1rem;
+                line-height: 0.92;
+            }
+
+            .hero-avatar-wrapper {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: min(220px, 70vw);
+                margin: 1.5rem auto 0.5rem;
+            }
+
+            .hero-avatar-img {
+                max-height: 280px;
+            }
+
+            .hero-bottom {
+                padding: 1.25rem 1rem 2rem;
+                margin-top: 1.5rem;
+                gap: 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-dark,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-right-info {
+                text-align: left;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
             }
 
             .stats-grid {
-                grid-template-columns: 1fr 1fr
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .stat-item:nth-child(2) {
-                border-right: none
+                border-right: none;
             }
 
             .stat-item:nth-child(3),
             .stat-item:nth-child(4) {
-                border-top: 1px solid var(--border)
+                border-top: 1px solid var(--border);
             }
 
             .bento-grid {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
             }
 
             .bento-tile.span2 {
-                grid-column: span 1
+                grid-column: span 1;
+            }
+
+            .exp-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
             }
 
             .exp-role,
             .exp-period {
-                display: none
+                width: auto;
+                text-align: left;
+                display: block;
             }
 
-            .proj-header-row,
+            .proj-header-row {
+                display: none;
+            }
+
             .proj-row {
-                grid-template-columns: 1fr 1fr
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
             }
 
             .proj-row>:nth-child(3),
             .proj-row>:nth-child(4) {
-                display: none
+                display: none;
             }
 
-            .proj-header-row>:nth-child(3),
-            .proj-header-row>:nth-child(4) {
-                display: none
-            }
-
-            .ach-grid {
-                grid-template-columns: 1fr
-            }
-
-            .cert-grid {
-                grid-template-columns: 1fr
-            }
-
-            .dock-link {
-                font-size: 0.68rem;
-                padding: 0.3rem 0.5rem
-            }
-
-            .section {
-                padding: 4rem 0
+            .ach-grid,
+            .cert-grid,
+            .why-grid,
+            .rook-grid,
+            .roadmap {
+                grid-template-columns: 1fr;
             }
 
             .contact-big {
-                font-size: clamp(3rem, 8vw, 6rem)
+                font-size: clamp(3rem, 14vw, 5.5rem);
             }
 
-            .rook-grid {
-                grid-template-columns: 1fr 1fr
-            }
-        }
-
-        @media(max-width:480px) {
-            .container {
-                padding: 0 1rem
-            }
-
-            .hero-giant {
-                padding: 0 1rem
-            }
-
-            .hero-bottom {
-                padding: 1rem 1rem 2rem
-            }
-
-            .hero-cta {
-                flex-direction: column
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr
-            }
-
-            .stat-item {
-                border-right: none;
-                border-bottom: 1px solid var(--border)
-            }
-
-            .stat-item:last-child {
-                border-bottom: none
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
 
             #dock {
-                gap: 0.05rem
+                bottom: 1rem;
+                width: calc(100% - 2rem);
+                max-width: 440px;
+                justify-content: space-between;
+                padding: 0.35rem 0.5rem;
             }
 
             .dock-link {
-                padding: 0.3rem 0.4rem;
-                font-size: 0.65rem
+                font-size: 0.65rem;
+                padding: 0.3rem 0.45rem;
+            }
+
+            .dock-logo {
+                display: none;
+            }
+
+            .section {
+                padding: 3.5rem 0;
+            }
+        }
+
+        /* 💻 TABLET (MEDIUM): 641px to 1023px */
+        @media (min-width: 641px) and (max-width: 1023px) {
+            .container {
+                padding: 0 1.75rem;
+            }
+
+            .hero-giant {
+                font-size: clamp(4.5rem, 11vw, 8.5rem);
+                padding: 0 1.5rem;
+            }
+
+            .hero-avatar-wrapper {
+                top: clamp(50px, 10vh, 100px);
+                right: 2rem;
+                width: clamp(200px, 28vw, 320px);
+            }
+
+            .hero-avatar-img {
+                max-height: 380px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .stat-item:nth-child(3),
+            .stat-item:nth-child(4) {
+                border-top: 1px solid var(--border);
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bento-tile.span2 {
+                grid-column: span 2;
             }
 
             .rook-grid {
-                grid-template-columns: 1fr
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ach-grid,
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .proj-header-row,
+            .proj-row {
+                grid-template-columns: 2fr 1.2fr 1fr;
+            }
+
+            .proj-header-row>:last-child,
+            .proj-row>:last-child {
+                display: none;
+            }
+
+            .section {
+                padding: 4.5rem 0;
+            }
+        }
+
+        /* 🖥️ DESKTOP & EXTRA LARGE (LARGE): 1024px to 1536px+ */
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1320px;
+                padding: 0 2.5rem;
+            }
+
+            .hero-giant {
+                font-size: clamp(6rem, 14vw, 15rem);
+            }
+
+            .hero-avatar-wrapper {
+                top: clamp(60px, 12vh, 120px);
+                right: clamp(2rem, 6vw, 6rem);
+                width: clamp(280px, 30vw, 440px);
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .bento-tile.span2 {
+                grid-column: span 2;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .ach-grid,
+            .cert-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .rook-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1.1fr;
             }
         }
 
@@ -2152,7 +2367,7 @@
             --accent-g: #1E8A57;
             --accent-a: #B37D1B;
             --accent-r: #D32F2F;
-            --hero-outline: rgba(18, 18, 18, 0.25);
+            --hero-outline: #60241E;
         }
 
         body.light-mode ::-webkit-scrollbar-thumb {
@@ -2392,11 +2607,17 @@
 
     <!-- HERO -->
     <section id="hero">
+        <div class="hero-avatar-wrapper">
+            <img src="avatar.png" alt="Samson Isaac" class="hero-avatar-img" />
+            <div class="hero-avatar-badge">
+                <span class="topbar-dot"></span> Samson Isaac
+            </div>
+        </div>
         <div class="hero-giant">
             <span id="hero-line1">SAMSON</span>
         </div>
         <div class="hero-giant"
-            style="color:transparent;-webkit-text-stroke:1px var(--hero-outline);padding-top:0.1rem">
+            style="color:transparent;-webkit-text-stroke:2px var(--hero-outline);padding-top:0.1rem">
             <span id="hero-line2">ISAAC.</span>
         </div>
         <div class="hero-bottom">
@@ -3274,6 +3495,7 @@
         /* ─── HERO TEXT GSAP ENTRANCE ────────────────────────── */
         gsap.from('#hero-line1', { duration: 1.2, y: 120, opacity: 0, ease: 'power4.out', delay: 0.2 });
         gsap.from('#hero-line2', { duration: 1.2, y: 120, opacity: 0, ease: 'power4.out', delay: 0.35 });
+        gsap.from('.hero-avatar-wrapper', { duration: 1.3, y: 50, opacity: 0, ease: 'power3.out', delay: 0.4 });
         gsap.from('.hero-left-info', { duration: 1, y: 30, opacity: 0, ease: 'power3.out', delay: 0.7 });
         gsap.from('.hero-right-info', { duration: 1, y: 30, opacity: 0, ease: 'power3.out', delay: 0.85 });
 
