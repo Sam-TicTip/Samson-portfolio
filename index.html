@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Samson Isaac — Senior QA Engineer & AI Testing Specialist</title>
+    <meta name="description"
+        content="Samson Isaac — Senior QA Engineer, QA Lead, Test Automation Specialist and Founder of ROOK. 6,070+ test cases, 40% coverage gain, self-healing AI test engine." />
+    <meta name="keywords"
+        content="QA Engineer, Test Automation, Playwright, Selenium, AI Testing, ROOK, Samson Isaac" />
+    <meta name="author" content="Samson Isaac" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <!-- GSAP + Lenis -->
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* ─── RESET & TOKENS ─────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #0A0A0A;
+            --bg-2: #111111;
+            --bg-light: #F2F2F0;
+            --border: #1E1E1E;
+            --border-light: rgba(0, 0, 0, 0.1);
+            --text: #EDEDED;
+            --text-dim: #888;
+            --text-muted: #555;
+            --accent: #5B8DEF;
+            --accent-v: #9B7BFF;
+            --accent-g: #34D399;
+            --accent-a: #F2B84B;
+            --accent-r: #F87171;
+            --tr: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --hero-outline: rgba(255, 255, 255, 0.25);
+        }
+
+        html {
+            scroll-behavior: auto;
+            font-size: 16px
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        ::selection {
+            background: var(--accent-v);
+            color: #fff
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 99px
+        }
+
+        /* ─── CUSTOM CURSOR ──────────────────────────────────── */
+        #cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text);
+            mix-blend-mode: difference;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, opacity 0.2s;
+        }
+
+        #cursor.hover {
+            width: 40px;
+            height: 40px;
+            opacity: 0.5
+        }
+
+        #cursor-follower {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.12s ease, width 0.3s, height 0.3s;
+        }
+
+        /* ─── TOP BAR NAV ────────────────────────────────────── */
+        #topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 52px;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem
+        }
+
+        .topbar-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color var(--tr);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+        }
+
+        .topbar-link:hover {
+            color: var(--text)
+        }
+
+        .topbar-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-g);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.3
+            }
+        }
+
+        /* ─── BOTTOM DOCK NAV ────────────────────────────────── */
+        #dock {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            background: rgba(20, 20, 20, 0.92);
+            backdrop-filter: blur(20px);
+            border: 1px solid #2a2a2a;
+            border-radius: 99px;
+            padding: 0.45rem 0.65rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .dock-logo {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--text);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .dock-link {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #888;
+            padding: 0.3rem 0.7rem;
+            border-radius: 99px;
+            transition: all var(--tr);
+            white-space: nowrap;
+        }
+
+        .dock-link:hover,
+        .dock-link.active {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.08)
+        }
+
+        /* ─── GRAIN OVERLAY ──────────────────────────────────── */
+        #grain {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        /* ─── SCROLL PROGRESS ────────────────────────────────── */
+        #scroll-progress {
+            position: fixed;
+            top: 52px;
+            left: 0;
+            height: 1px;
+            width: 0%;
+            background: var(--text);
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* ─── HERO ───────────────────────────────────────────── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-top: 52px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-giant {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(5rem, 14vw, 16rem);
+            line-height: 0.88;
+            letter-spacing: -0.04em;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .hero-giant span {
+            display: inline-block
+        }
+
+        .hero-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 1.5rem 2rem 2.5rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-left-info {
+            max-width: 420px
+        }
+
+        .hero-tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 1.25rem
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--text);
+            color: var(--bg);
+            padding: 0.6rem 1.25rem;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            cursor: none;
+            transition: all var(--tr);
+        }
+
+        .btn-dark:hover {
+            background: #ccc;
+            transform: translateY(-1px)
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--text);
+            padding: 0.6rem 1.25rem;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            cursor: none;
+            transition: all var(--tr);
+        }
+
+        .btn-outline:hover {
+            border-color: #555;
+            background: rgba(255, 255, 255, 0.04)
+        }
+
+        .hero-right-info {
+            text-align: right
+        }
+
+        .hero-scroll {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-scroll-box {
+            width: 20px;
+            height: 30px;
+            border: 1px solid #333;
+            border-radius: 99px;
+            display: flex;
+            justify-content: center;
+            padding-top: 6px;
+        }
+
+        .hero-scroll-dot {
+            width: 3px;
+            height: 6px;
+            background: var(--text-dim);
+            border-radius: 99px;
+            animation: scroll-hint 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-hint {
+            0% {
+                transform: translateY(0);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(8px);
+                opacity: 0
+            }
+        }
+
+        .hero-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem
+        }
+
+        /* ─── MARQUEE ─────────────────────────────────────────── */
+        .marquee-wrap {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 0;
+            background: var(--bg);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 0;
+            width: max-content;
+            animation: marquee 18s linear infinite;
+        }
+
+        .marquee-track.slow {
+            animation-duration: 28s
+        }
+
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        .marquee-item {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            white-space: nowrap;
+            padding: 0 1.5rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .marquee-sep {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            flex-shrink: 0
+        }
+
+        /* ─── SECTION BASICS ──────────────────────────────────── */
+        .section {
+            padding: 6rem 0
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem
+        }
+
+        .sec-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .sec-label::before {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 1px;
+            background: var(--text-muted)
+        }
+
+        .sec-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 1rem;
+        }
+
+        .sec-sub {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            max-width: 500px;
+            line-height: 1.75
+        }
+
+        /* ─── STATS STRIP ─────────────────────────────────────── */
+        #stats {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-2);
+            padding: 2.5rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem 0.5rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child {
+            border-right: none
+        }
+
+        .stat-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            letter-spacing: -0.05em;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--text), #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .stat-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem
+        }
+
+        /* ─── ABOUT ───────────────────────────────────────────── */
+        #about {
+            background: var(--bg-light);
+            color: #0A0A0A
+        }
+
+        #about .sec-label {
+            color: #888
+        }
+
+        #about .sec-label::before {
+            background: #aaa
+        }
+
+        #about .sec-sub {
+            color: #555
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 5rem;
+            align-items: start
+        }
+
+        .about-text p {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 1rem
+        }
+
+        .about-text strong {
+            color: #0A0A0A
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem
+        }
+
+        .tag-light {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #444;
+            transition: all var(--tr);
+        }
+
+        .tag-light:hover {
+            background: rgba(0, 0, 0, 0.1)
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem
+        }
+
+        .about-card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: all var(--tr);
+        }
+
+        .about-card:hover {
+            border-color: rgba(0, 0, 0, 0.18);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06)
+        }
+
+        .about-card-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem
+        }
+
+        .about-card-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 0.3rem
+        }
+
+        .about-card-desc {
+            font-size: 0.78rem;
+            color: #777;
+            line-height: 1.6
+        }
+
+        /* ─── SKILLS BENTO ────────────────────────────────────── */
+        #skills {
+            background: var(--bg)
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 1px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .bento-tile {
+            padding: 2rem 1.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--tr);
+            cursor: default;
+        }
+
+        .bento-tile:hover {
+            filter: brightness(1.08)
+        }
+
+        .bento-tile.blue {
+            background: #1A2E4A;
+            border-right: 1px solid #0f1e30
+        }
+
+        .bento-tile.green {
+            background: #0E2A1A;
+            border-right: 1px solid #081a0e
+        }
+
+        .bento-tile.violet {
+            background: #1E1030;
+            border-right: 1px solid #130a1e
+        }
+
+        .bento-tile.amber {
+            background: #2A1E00
+        }
+
+        .bento-tile.dark {
+            background: var(--bg-2);
+            border-right: 1px solid var(--border)
+        }
+
+        .bento-tile.span2 {
+            grid-column: span 2
+        }
+
+        .bento-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .bento-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .bento-tile.blue .bento-title {
+            color: #7EB3FF
+        }
+
+        .bento-tile.green .bento-title {
+            color: #5EDB9E
+        }
+
+        .bento-tile.violet .bento-title {
+            color: #B99AFF
+        }
+
+        .bento-tile.amber .bento-title {
+            color: #F2C84B
+        }
+
+        .bento-tile.dark .bento-title {
+            color: var(--text)
+        }
+
+        .bento-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem
+        }
+
+        .bento-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.65);
+            transition: all var(--tr);
+        }
+
+        .bento-chip:hover {
+            background: rgba(255, 255, 255, 0.12)
+        }
+
+        .bento-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ─── EXPERIENCE TABLE ────────────────────────────────── */
+        #experience {
+            background: var(--bg-light);
+            color: #0A0A0A
+        }
+
+        #experience .sec-label {
+            color: #888
+        }
+
+        #experience .sec-label::before {
+            background: #aaa
+        }
+
+        .exp-table {
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1)
+        }
+
+        .exp-row {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.2s ease;
+            cursor: default;
+            gap: 1rem;
+        }
+
+        .exp-row:hover {
+            background: rgba(0, 0, 0, 0.03);
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border-radius: 8px;
+            border-color: transparent
+        }
+
+        .exp-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: #bbb;
+            width: 28px;
+            flex-shrink: 0;
+        }
+
+        .exp-company {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+            letter-spacing: -0.02em;
+            color: #111;
+            flex: 1;
+        }
+
+        .exp-role {
+            font-size: 0.82rem;
+            color: #888;
+            width: 220px;
+            flex-shrink: 0
+        }
+
+        .exp-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: #aaa;
+            width: 110px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .exp-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            flex-shrink: 0;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .exp-badge.current {
+            background: rgba(52, 211, 153, 0.15);
+            color: #27AE60;
+            border: 1px solid rgba(52, 211, 153, 0.2)
+        }
+
+        .exp-badge.done {
+            background: rgba(0, 0, 0, 0.06);
+            color: #aaa;
+            border: 1px solid rgba(0, 0, 0, 0.08)
+        }
+
+        /* Hover preview panel */
+        .exp-preview {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9000;
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 320px;
+            opacity: 0;
+            transform: translateY(8px) scale(0.97);
+            transition: opacity 0.2s, transform 0.2s;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+        }
+
+        .exp-preview.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1)
+        }
+
+        .exp-preview-company {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            color: #ededed;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-preview-role {
+            font-size: 0.78rem;
+            color: #888;
+            margin-bottom: 1rem
+        }
+
+        .exp-preview-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 1rem
+        }
+
+        .exp-metric {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(91, 141, 239, 0.12);
+            color: #7EB3FF;
+            border: 1px solid rgba(91, 141, 239, 0.18);
+        }
+
+        .exp-preview-bullets {
+            list-style: none
+        }
+
+        .exp-preview-bullets li {
+            font-size: 0.78rem;
+            color: #999;
+            padding: 0.2rem 0 0.2rem 1rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .exp-preview-bullets li::before {
+            content: '\25BA';
+            position: absolute;
+            left: 0;
+            color: #5B8DEF;
+            font-size: 0.55rem;
+            top: 0.35rem;
+        }
+
+        /* ─── PROJECTS (TABLE STYLE) ──────────────────────────── */
+        #projects {
+            background: var(--bg)
+        }
+
+        .proj-header-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1fr 1fr;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 2.5rem;
+        }
+
+        .proj-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1fr 1fr;
+            padding: 1.35rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            transition: all 0.2s;
+            cursor: default;
+            gap: 1rem;
+        }
+
+        .proj-row:hover {
+            background: var(--text);
+            color: var(--bg);
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border-radius: 8px;
+            border-color: transparent
+        }
+
+        .proj-row:hover .proj-name,
+        .proj-row:hover .proj-type-tag,
+        .proj-row:hover .proj-stack-tags span {
+            color: var(--bg) !important;
+            border-color: rgba(0, 0, 0, 0.15) !important;
+            background: rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .proj-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+            letter-spacing: -0.01em;
+        }
+
+        .proj-type-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .proj-desc-sm {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            line-height: 1.5
+        }
+
+        .proj-stack-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem
+        }
+
+        .proj-stack-tags span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            transition: all 0.2s;
+        }
+
+        /* ROOK featured block */
+        .rook-block {
+            background: linear-gradient(135deg, #0A0E1A, #0F1226);
+            border: 1px solid rgba(155, 123, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rook-block::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(155, 123, 255, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .rook-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #B99AFF, #7EB3FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.25rem;
+        }
+
+        .rook-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem
+        }
+
+        .rook-desc-p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.75;
+            max-width: 680px;
+            margin-bottom: 1.5rem
+        }
+
+        .rook-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem
+        }
+
+        .rook-feat {
+            background: rgba(155, 123, 255, 0.05);
+            border: 1px solid rgba(155, 123, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all var(--tr);
+        }
+
+        .rook-feat:hover {
+            background: rgba(155, 123, 255, 0.1);
+            border-color: rgba(155, 123, 255, 0.2)
+        }
+
+        .rook-feat-icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem
+        }
+
+        .rook-feat-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text)
+        }
+
+        .rook-feat-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted)
+        }
+
+        /* ─── ROOK DEEP DIVE ──────────────────────────────────── */
+        #rook {
+            background: var(--bg-2)
+        }
+
+        .pipeline {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            margin: 2.5rem 0;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .pipe-step {
+            flex: 1;
+            min-width: 130px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: all var(--tr);
+        }
+
+        .pipe-step:hover {
+            border-color: #333;
+            transform: translateY(-2px)
+        }
+
+        .pipe-arrow {
+            display: flex;
+            align-items: center;
+            padding: 0 0.25rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .pipe-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 1rem;
+        }
+
+        .pipe-icon.blue {
+            background: rgba(91, 141, 239, 0.12)
+        }
+
+        .pipe-icon.red {
+            background: rgba(248, 113, 113, 0.12)
+        }
+
+        .pipe-icon.amber {
+            background: rgba(242, 184, 75, 0.12)
+        }
+
+        .pipe-icon.violet {
+            background: rgba(155, 123, 255, 0.12)
+        }
+
+        .pipe-icon.green {
+            background: rgba(52, 211, 153, 0.12)
+        }
+
+        .pipe-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text)
+        }
+
+        .pipe-desc {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.4
+        }
+
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem
+        }
+
+        .roadmap-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .roadmap-phase {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .roadmap-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .roadmap-items {
+            list-style: none
+        }
+
+        .roadmap-items li {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            padding: 0.25rem 0 0.25rem 1.1rem;
+            position: relative;
+        }
+
+        .roadmap-items li::before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: var(--accent)
+        }
+
+        .roadmap-items li.done::before {
+            content: '\2713';
+            color: var(--accent-g)
+        }
+
+        .roadmap-items li.in-progress::before {
+            content: '\21BA';
+            color: var(--accent-a)
+        }
+
+        /* ─── ACHIEVEMENTS ────────────────────────────────────── */
+        #achievements {
+            background: var(--bg-light);
+            color: #0A0A0A
+        }
+
+        #achievements .sec-label {
+            color: #888
+        }
+
+        #achievements .sec-label::before {
+            background: #aaa
+        }
+
+        .ach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .ach-card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--tr);
+        }
+
+        .ach-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08)
+        }
+
+        .ach-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-v));
+        }
+
+        .ach-card:nth-child(2)::after {
+            background: var(--accent-g)
+        }
+
+        .ach-card:nth-child(3)::after {
+            background: var(--accent-v)
+        }
+
+        .ach-card:nth-child(4)::after {
+            background: var(--accent-a)
+        }
+
+        .ach-card:nth-child(5)::after {
+            background: var(--accent)
+        }
+
+        .ach-card:nth-child(6)::after {
+            background: var(--accent-g)
+        }
+
+        .ach-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: #111;
+        }
+
+        .ach-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.25rem;
+        }
+
+        .ach-desc {
+            font-size: 0.8rem;
+            color: #999
+        }
+
+        /* ─── CERTIFICATIONS ──────────────────────────────────── */
+        #certifications {
+            background: var(--bg)
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all var(--tr);
+        }
+
+        .cert-card:hover {
+            border-color: #333;
+            transform: translateY(-2px)
+        }
+
+        .cert-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text)
+        }
+
+        .cert-issuer {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 0.4rem
+        }
+
+        .cert-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* ─── WHY SAMSON ──────────────────────────────────────── */
+        #why {
+            background: var(--bg-light);
+            color: #0A0A0A
+        }
+
+        #why .sec-label {
+            color: #888
+        }
+
+        #why .sec-label::before {
+            background: #aaa
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem
+        }
+
+        .why-card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all var(--tr);
+        }
+
+        .why-card:hover {
+            border-color: rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06)
+        }
+
+        .why-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .why-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 0.4rem
+        }
+
+        .why-desc {
+            font-size: 0.83rem;
+            color: #777;
+            line-height: 1.65
+        }
+
+        /* ─── CONTACT ─────────────────────────────────────────── */
+        #contact {
+            background: var(--bg)
+        }
+
+        .contact-big {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(4rem, 10vw, 10rem);
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            color: var(--text);
+            margin-bottom: 3rem;
+        }
+
+        .contact-sub {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            line-height: 1.7
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all var(--tr);
+            color: var(--text);
+        }
+
+        .contact-item:hover {
+            border-color: #333;
+            transform: translateX(4px)
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon.green {
+            background: rgba(52, 211, 153, 0.12)
+        }
+
+        .contact-icon.blue {
+            background: rgba(91, 141, 239, 0.12)
+        }
+
+        .contact-icon.violet {
+            background: rgba(155, 123, 255, 0.12)
+        }
+
+        .contact-icon.amber {
+            background: rgba(242, 184, 75, 0.12)
+        }
+
+        .contact-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .contact-val {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text)
+        }
+
+        .form-wrap {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .form-title-sm {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--text)
+        }
+
+        .form-group {
+            margin-bottom: 1rem
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color var(--tr);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #444
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 110px
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            border-radius: 10px;
+            cursor: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all var(--tr);
+        }
+
+        .form-submit:hover {
+            background: #ccc;
+            transform: translateY(-1px)
+        }
+
+        /* ─── FOOTER ──────────────────────────────────────────── */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .footer-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .footer-clock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .footer-clock-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.25rem
+        }
+
+        .footer-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            transition: color var(--tr);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .footer-links a:hover {
+            color: var(--text)
+        }
+
+        /* ─── WA FLOAT ────────────────────────────────────────── */
+        .wa-float {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            z-index: 400;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            transition: all var(--tr);
+            text-decoration: none;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1)
+        }
+
+        /* ─── MISC ────────────────────────────────────────────── */
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .chip-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        .skill-group {
+            margin-bottom: 2rem
+        }
+
+        .skill-group-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-group-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border)
+        }
+
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem
+        }
+
+        .metric-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 5px;
+            background: rgba(91, 141, 239, 0.08);
+            color: #7EB3FF;
+            border: 1px solid rgba(91, 141, 239, 0.15);
+        }
+
+        .metric-chip.green {
+            background: rgba(52, 211, 153, 0.08);
+            color: var(--accent-g);
+            border-color: rgba(52, 211, 153, 0.15)
+        }
+
+        /* ─── GSAP REVEAL ─────────────────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px)
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px)
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95)
+        }
+
+        /* ─── CONSOLE (kept from original) ───────────────────── */
+        .hero-console {
+            background: #050D1A;
+            border: 1px solid rgba(91, 141, 239, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(91, 141, 239, 0.06), 0 16px 48px rgba(0, 0, 0, 0.5);
+        }
+
+        .console-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1rem;
+            background: rgba(15, 21, 36, 0.9);
+            border-bottom: 1px solid rgba(91, 141, 239, 0.1);
+        }
+
+        .console-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .console-dot.red {
+            background: #F87171
+        }
+
+        .console-dot.yellow {
+            background: #F2B84B
+        }
+
+        .console-dot.green {
+            background: #34D399
+        }
+
+        .console-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-left: auto
+        }
+
+        .console-body {
+            padding: 1.1rem 1.3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            line-height: 1.9;
+            min-height: 260px
+        }
+
+        .console-line {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            opacity: 0
+        }
+
+        .console-line.visible {
+            opacity: 1;
+            animation: fadeSlideIn 0.3s ease forwards
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .c-prompt {
+            color: var(--accent)
+        }
+
+        .c-cmd {
+            color: var(--text)
+        }
+
+        .c-pass {
+            color: var(--accent-g)
+        }
+
+        .c-fail {
+            color: var(--accent-r)
+        }
+
+        .c-heal {
+            color: var(--accent-a)
+        }
+
+        .c-dim {
+            color: var(--text-muted)
+        }
+
+        .c-id {
+            color: #7CA5D4
+        }
+
+        .c-badge {
+            font-size: 0.6rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 0.25rem
+        }
+
+        .c-badge.pass {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-g)
+        }
+
+        .c-badge.fail {
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--accent-r)
+        }
+
+        .c-badge.heal {
+            background: rgba(242, 184, 75, 0.15);
+            color: var(--accent-a)
+        }
+
+        .c-badge.healed {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-g)
+        }
+
+        .console-footer {
+            padding: 0.65rem 1.3rem;
+            background: rgba(52, 211, 153, 0.03);
+            border-top: 1px solid rgba(52, 211, 153, 0.08);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+        }
+
+        .coverage-bar {
+            height: 3px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.06);
+            margin-top: 0.35rem;
+            overflow: hidden
+        }
+
+        .coverage-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-g));
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ─── RESPONSIVE ──────────────────────────────────────── */
+        @media(max-width:1024px) {
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .bento-tile.span2 {
+                grid-column: span 1
+            }
+
+            .rook-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .ach-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr
+            }
+
+            .roadmap {
+                grid-template-columns: 1fr
+            }
+
+            .proj-header-row,
+            .proj-row {
+                grid-template-columns: 2fr 1.2fr 1fr
+            }
+
+            .proj-row>:last-child,
+            .proj-header-row>:last-child {
+                display: none
+            }
+        }
+
+        @media(max-width:768px) {
+            .hero-giant {
+                font-size: clamp(3rem, 12vw, 8rem)
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .stat-item:nth-child(2) {
+                border-right: none
+            }
+
+            .stat-item:nth-child(3),
+            .stat-item:nth-child(4) {
+                border-top: 1px solid var(--border)
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr
+            }
+
+            .bento-tile.span2 {
+                grid-column: span 1
+            }
+
+            .exp-role,
+            .exp-period {
+                display: none
+            }
+
+            .proj-header-row,
+            .proj-row {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .proj-row>:nth-child(3),
+            .proj-row>:nth-child(4) {
+                display: none
+            }
+
+            .proj-header-row>:nth-child(3),
+            .proj-header-row>:nth-child(4) {
+                display: none
+            }
+
+            .ach-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr
+            }
+
+            .dock-link {
+                font-size: 0.68rem;
+                padding: 0.3rem 0.5rem
+            }
+
+            .section {
+                padding: 4rem 0
+            }
+
+            .contact-big {
+                font-size: clamp(3rem, 8vw, 6rem)
+            }
+
+            .rook-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                padding: 0 1rem
+            }
+
+            .hero-giant {
+                padding: 0 1rem
+            }
+
+            .hero-bottom {
+                padding: 1rem 1rem 2rem
+            }
+
+            .hero-cta {
+                flex-direction: column
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border)
+            }
+
+            .stat-item:last-child {
+                border-bottom: none
+            }
+
+            #dock {
+                gap: 0.05rem
+            }
+
+            .dock-link {
+                padding: 0.3rem 0.4rem;
+                font-size: 0.65rem
+            }
+
+            .rook-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important
+            }
+
+            .console-line {
+                opacity: 1 !important
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* ─── LIGHT MODE THEME OVERRIDES ──────────────────────── */
+        body.light-mode {
+            --bg: #F5F5F3;
+            --bg-2: #EAEAEC;
+            --bg-light: #FFFFFF;
+            --border: #D2D2D0;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --text: #0A0A0A;
+            --text-dim: #444442;
+            --text-muted: #777775;
+            --accent: #2B5CBF;
+            --accent-v: #6B4BCF;
+            --accent-g: #1E8A57;
+            --accent-a: #B37D1B;
+            --accent-r: #D32F2F;
+            --hero-outline: rgba(18, 18, 18, 0.25);
+        }
+
+        body.light-mode ::-webkit-scrollbar-thumb {
+            background: #bbb;
+        }
+
+        body.light-mode #cursor-follower {
+            border-color: rgba(0, 0, 0, 0.25);
+        }
+
+        /* Topbar & Theme Toggle */
+        body.light-mode #topbar {
+            background: rgba(245, 245, 243, 0.9);
+        }
+
+        #theme-toggle {
+            transition: background var(--tr), border-color var(--tr);
+        }
+
+        #theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--text);
+        }
+
+        body.light-mode #theme-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: var(--text);
+        }
+
+        /* Bento Grid Adaptations */
+        body.light-mode .bento-tile.blue {
+            background: #E6F0FA;
+            border-right-color: rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-mode .bento-tile.blue .bento-title {
+            color: #1D4ED8;
+        }
+
+        body.light-mode .bento-tile.green {
+            background: #E6F4EA;
+            border-right-color: rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-mode .bento-tile.green .bento-title {
+            color: #047857;
+        }
+
+        body.light-mode .bento-tile.violet {
+            background: #F3E8FF;
+            border-right-color: rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-mode .bento-tile.violet .bento-title {
+            color: #6D28D9;
+        }
+
+        body.light-mode .bento-tile.amber {
+            background: #FEF3C7;
+        }
+
+        body.light-mode .bento-tile.amber .bento-title {
+            color: #B45309;
+        }
+
+        body.light-mode .bento-tile.dark {
+            background: #EAEAEC;
+            border-right-color: rgba(0, 0, 0, 0.08);
+        }
+
+        body.light-mode .bento-tile.dark .bento-title {
+            color: #0A0A0A;
+        }
+
+        body.light-mode .bento-tile.dark .bento-label {
+            color: #666;
+        }
+
+        body.light-mode .bento-tile .bento-chip {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.06);
+            color: rgba(0, 0, 0, 0.65);
+        }
+
+        body.light-mode .bento-tile .bento-chip:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Experience Hover Preview Card */
+        body.light-mode .exp-preview {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .exp-preview-company {
+            color: #121212;
+        }
+
+        body.light-mode .exp-preview-bullets li {
+            color: #555;
+        }
+
+        /* ROOK block adaptation */
+        body.light-mode .rook-block {
+            background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+            border-color: rgba(109, 40, 217, 0.25);
+        }
+
+        body.light-mode .rook-logo {
+            background: linear-gradient(135deg, #6D28D9, #2B5CBF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light-mode .rook-feat {
+            background: rgba(109, 40, 217, 0.04);
+            border-color: rgba(109, 40, 217, 0.08);
+        }
+
+        body.light-mode .rook-feat:hover {
+            background: rgba(109, 40, 217, 0.08);
+            border-color: rgba(109, 40, 217, 0.16);
+        }
+
+        body.light-mode .rook-feat-title {
+            color: #121212;
+        }
+
+        body.light-mode .pipe-step {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        body.light-mode .roadmap-card {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        /* Achievements & Certifications */
+        body.light-mode .ach-card {
+            background: #F9F9F7;
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode .cert-card {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        /* Forms & Contact */
+        body.light-mode .contact-item {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        body.light-mode .form-input,
+        body.light-mode .form-textarea {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.12);
+            color: #121212;
+        }
+
+        body.light-mode .form-input:focus,
+        body.light-mode .form-textarea:focus {
+            border-color: #9B7BFF;
+        }
+
+        body.light-mode .form-submit:hover {
+            background: #333;
+        }
+
+        /* Dock Adaptation */
+        body.light-mode #dock {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body.light-mode .dock-link {
+            color: #666;
+        }
+
+        body.light-mode .dock-link:hover,
+        body.light-mode .dock-link.active {
+            color: #0A0A0A;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode .dock-logo {
+            background: #0A0A0A;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <!-- Grain -->
+    <div id="grain"></div>
+    <!-- Scroll progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- TOP BAR -->
+    <nav id="topbar">
+        <div class="topbar-name">Samson Isaac — QA Engineer & AI Testing</div>
+        <div class="topbar-right">
+            <button id="theme-toggle" class="topbar-link"
+                style="background:none;border:1px solid var(--border);padding:0;border-radius:50%;cursor:none;outline:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;color:var(--text);"
+                aria-label="Toggle theme">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="theme-icon-dark">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="theme-icon-light" style="display:none;">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" />
+                    <path d="M12 20v2" />
+                    <path d="m4.93 4.93 1.41 1.41" />
+                    <path d="m17.66 17.66 1.41 1.41" />
+                    <path d="M2 12h2" />
+                    <path d="M20 12h2" />
+                    <path d="m6.34 17.66-1.41 1.41" />
+                    <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+            </button>
+            <div class="topbar-link">
+                <div class="topbar-dot"></div>Available for roles
+            </div>
+            <a href="Samson_Isaac_Final_Resume.docx" download="Samson_Isaac_Final_Resume.docx" class="topbar-link"
+                style="border:1px solid #2a2a2a;padding:0.3rem 0.75rem;border-radius:99px;">
+                ↓ Resume
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-giant">
+            <span id="hero-line1">SAMSON</span>
+        </div>
+        <div class="hero-giant"
+            style="color:transparent;-webkit-text-stroke:1px var(--hero-outline);padding-top:0.1rem">
+            <span id="hero-line2">ISAAC.</span>
+        </div>
+        <div class="hero-bottom">
+            <div class="hero-left-info">
+                <div class="hero-tagline">
+                    <span class="topbar-dot"></span>
+                    Senior QA Engineer · QA Lead · AI Testing Specialist
+                </div>
+                <p class="hero-desc">Building software that ships with confidence. 6,070+ test cases, 40% coverage gain,
+                    and founder of <strong style="color:#B99AFF">ROOK</strong> — the AI-powered self-healing test
+                    automation platform.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-dark"><i data-lucide="mail" style="width:14px;height:14px"></i>Get in
+                        Touch</a>
+                    <a href="Samson_Isaac_Final_Resume.docx" download class="btn-outline"><i data-lucide="download"
+                            style="width:14px;height:14px"></i>Download Resume</a>
+                    <a href="https://wa.me/918248305980" target="_blank" rel="noopener" class="btn-outline"
+                        style="color:#25D366;border-color:rgba(37,211,102,0.25)"><i data-lucide="message-circle"
+                            style="width:14px;height:14px"></i>WhatsApp</a>
+                </div>
+            </div>
+            <div class="hero-right-info">
+                <div class="hero-scroll">
+                    <div class="hero-scroll-box">
+                        <div class="hero-scroll-dot"></div>
+                    </div>
+                    Scroll Down
+                </div>
+                <div class="hero-year" style="margin-top:1rem">Chennai, India · ©2025</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <div id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" data-target="6070" data-suffix="+">0+</div>
+                    <div class="stat-label">Test Cases</div>
+                    <div class="stat-sub">Executed & maintained</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="40" data-suffix="%">0%</div>
+                    <div class="stat-label">Coverage Gain</div>
+                    <div class="stat-sub">Automation coverage improved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="25" data-suffix="%">0%</div>
+                    <div class="stat-label">Faster Resolution</div>
+                    <div class="stat-sub">Bug resolution time reduced</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="4" data-suffix="+">0+</div>
+                    <div class="stat-label">Years Exp.</div>
+                    <div class="stat-sub">Enterprise QA delivery</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARQUEE 1 -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-item">Senior QA Engineer<span class="marquee-sep"></span></span>
+            <span class="marquee-item">AI Testing Specialist<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Playwright Expert 🎭<span class="marquee-sep"></span></span>
+            <span class="marquee-item">ROOK Founder 🧠<span class="marquee-sep"></span></span>
+            <span class="marquee-item">CI/CD Integration ⚡<span class="marquee-sep"></span></span>
+            <span class="marquee-item">QA Lead<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Test Automation Architect<span class="marquee-sep"></span></span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">Senior QA Engineer<span class="marquee-sep"></span></span>
+            <span class="marquee-item">AI Testing Specialist<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Playwright Expert 🎭<span class="marquee-sep"></span></span>
+            <span class="marquee-item">ROOK Founder 🧠<span class="marquee-sep"></span></span>
+            <span class="marquee-item">CI/CD Integration ⚡<span class="marquee-sep"></span></span>
+            <span class="marquee-item">QA Lead<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Test Automation Architect<span class="marquee-sep"></span></span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="reveal">
+                    <div class="sec-label">System.info</div>
+                    <h2 class="sec-title" style="color:#111">Quality is a System,<br>Not a Phase</h2>
+                    <div class="about-text" style="margin-top:1.5rem">
+                        <p>Senior QA Engineer and QA Lead with 4+ years of enterprise experience across <strong>fintech,
+                                e-commerce,</strong> and <strong>infotainment</strong> domains. I don't just test
+                            software — I design the systems that make software trustworthy.</p>
+                        <p>At Foyer Technology, I lead QA operations for a live fintech platform — owning test strategy,
+                            automation architecture, and release certification. Before that at Wipro, I built automation
+                            frameworks serving enterprise clients with 100% RTM traceability requirements.</p>
+                        <p>Outside my day job, I'm building <strong>ROOK</strong> — an AI-powered test automation
+                            platform that self-heals broken tests. Because flaky tests are a solved problem.</p>
+                    </div>
+                    <div class="about-tags">
+                        <span class="tag-light">QA Leadership</span>
+                        <span class="tag-light">AI Testing</span>
+                        <span class="tag-light">Test Automation</span>
+                        <span class="tag-light">Product Builder</span>
+                        <span class="tag-light">Playwright</span>
+                        <span class="tag-light">Selenium</span>
+                        <span class="tag-light">API Testing</span>
+                        <span class="tag-light">Performance</span>
+                    </div>
+                </div>
+                <div class="about-cards reveal" style="transition-delay:0.15s">
+                    <div class="about-card">
+                        <div class="about-card-icon">🛡️</div>
+                        <div class="about-card-title">Quality is a System</div>
+                        <div class="about-card-desc">Testing embedded from day one, not bolted on. Quality is built in,
+                            not inspected in.</div>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">🔬</div>
+                        <div class="about-card-title">Evidence Over Opinion</div>
+                        <div class="about-card-desc">Every decision backed by metrics. 6,070+ cases don't lie.</div>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">🤖</div>
+                        <div class="about-card-title">Automate the Boring</div>
+                        <div class="about-card-desc">Free human minds for the interesting edge cases machines can't
+                            catch.</div>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">🧠</div>
+                        <div class="about-card-title">AI as Multiplier</div>
+                        <div class="about-card-desc">ROOK: human insight × machine speed. AI augments; it doesn't
+                            replace judgment.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS BENTO -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="sec-label">Test Coverage</div>
+            <h2 class="sec-title">Technical Skills</h2>
+            <p class="sec-sub">Full-spectrum QA capability — from manual exploratory testing to AI-augmented automation.
+            </p>
+            <div class="bento-grid reveal-scale">
+                <!-- Automation Frameworks -->
+                <div class="bento-tile blue">
+                    <div class="bento-label" style="color:#7EB3FF">Automation Frameworks</div>
+                    <div class="bento-title">Test<br>Automation</div>
+                    <div class="bento-chips">
+                        <span class="bento-chip">Playwright</span>
+                        <span class="bento-chip">Selenium WebDriver</span>
+                        <span class="bento-chip">Cypress</span>
+                        <span class="bento-chip">Appium</span>
+                        <span class="bento-chip">RestAssured</span>
+                        <span class="bento-chip">TestNG</span>
+                        <span class="bento-chip">pytest</span>
+                    </div>
+                </div>
+                <!-- AI Testing -->
+                <div class="bento-tile amber">
+                    <div class="bento-label" style="color:#F2C84B">AI / LLM Testing</div>
+                    <div class="bento-title">AI<br>Testing</div>
+                    <div class="bento-chips">
+                        <span class="bento-chip">LLM Validation</span>
+                        <span class="bento-chip">Prompt Testing</span>
+                        <span class="bento-chip">AI Bias Testing</span>
+                        <span class="bento-chip">Vision AI</span>
+                        <span class="bento-chip">RAG Evaluation</span>
+                        <span class="bento-chip">OpenAI API</span>
+                    </div>
+                </div>
+                <!-- Stats tile -->
+                <div class="bento-tile dark"
+                    style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+                    <div class="bento-num" style="color:var(--accent)">6,070+</div>
+                    <div
+                        style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em">
+                        Test Cases Written</div>
+                </div>
+                <!-- API & Performance -->
+                <div class="bento-tile green span2">
+                    <div class="bento-label" style="color:#5EDB9E">API & Performance Testing</div>
+                    <div class="bento-title">API &amp; Performance</div>
+                    <div class="bento-chips">
+                        <span class="bento-chip">Postman</span>
+                        <span class="bento-chip">REST API</span>
+                        <span class="bento-chip">GraphQL</span>
+                        <span class="bento-chip">JMeter</span>
+                        <span class="bento-chip">k6</span>
+                        <span class="bento-chip">Locust</span>
+                        <span class="bento-chip">gRPC</span>
+                    </div>
+                </div>
+                <!-- Cloud & DevOps -->
+                <div class="bento-tile violet">
+                    <div class="bento-label" style="color:#B99AFF">Cloud & DevOps</div>
+                    <div class="bento-title">DevOps<br>Pipeline</div>
+                    <div class="bento-chips">
+                        <span class="bento-chip">AWS</span>
+                        <span class="bento-chip">Docker</span>
+                        <span class="bento-chip">GitHub Actions</span>
+                        <span class="bento-chip">Jenkins</span>
+                        <span class="bento-chip">Azure DevOps</span>
+                        <span class="bento-chip">CI/CD</span>
+                    </div>
+                </div>
+                <!-- Languages -->
+                <div class="bento-tile dark">
+                    <div class="bento-label" style="color:#888">Languages</div>
+                    <div class="bento-title">Code</div>
+                    <div class="bento-chips">
+                        <span class="bento-chip">Python</span>
+                        <span class="bento-chip">JavaScript</span>
+                        <span class="bento-chip">TypeScript</span>
+                        <span class="bento-chip">Java</span>
+                        <span class="bento-chip">SQL</span>
+                    </div>
+                </div>
+                <!-- Tools -->
+                <div class="bento-tile dark">
+                    <div class="bento-label" style="color:#888">Tools & Test Management</div>
+                    <div class="bento-title">Tools</div>
+                    <div class="bento-chips">
+                        <span class="bento-chip">JIRA</span>
+                        <span class="bento-chip">TestRail</span>
+                        <span class="bento-chip">Zephyr</span>
+                        <span class="bento-chip">Allure</span>
+                        <span class="bento-chip">BrowserStack</span>
+                        <span class="bento-chip">Confluence</span>
+                        <span class="bento-chip">Git</span>
+                        <span class="bento-chip">MySQL</span>
+                        <span class="bento-chip">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE TABLE -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="sec-label">Regression</div>
+            <h2 class="sec-title" style="color:#111">Professional<br>Experience</h2>
+            <p class="sec-sub" style="color:#777">Enterprise QA across fintech, IT services, and public sector domains.
+            </p>
+            <div class="exp-table reveal">
+                <!-- Foyer -->
+                <div class="exp-row" data-company="Foyer Technology" data-role="Senior QA Engineer · QA Lead"
+                    data-period="2022 — Present"
+                    data-metrics="6,070+ test cases,40% coverage gain,25% faster resolution,100% RTM"
+                    data-bullets="Led QA for live fintech platform serving 10,000+ users.|Built Playwright regression suite of 6,070+ test cases.|Reduced bug resolution time by 25% via shift-left practices.|Championed ROOK concept — AI self-healing reduced flaky test overhead ~60%.|Drove CI/CD via GitHub Actions — runs on every PR.">
+                    <div class="exp-num">01</div>
+                    <div class="exp-company">Foyer Technology</div>
+                    <div class="exp-role">Senior QA Engineer · QA Lead</div>
+                    <div class="exp-period">2022 — Present</div>
+                    <div><span class="exp-badge current">● CURRENT</span></div>
+                </div>
+                <!-- Wipro -->
+                <div class="exp-row" data-company="Wipro Limited" data-role="QA Engineer · Test Automation Engineer"
+                    data-period="2020 — 2022" data-metrics="2,000+ cases/sprint,35% effort reduction,0 P1/P2 escapes"
+                    data-bullets="Delivered QA for BFSI and retail enterprise clients in Agile sprints.|Built Selenium + TestNG framework from scratch, reducing regression effort by 35%.|Executed 2,000+ test cases per sprint with zero P1/P2 escape policy.|Maintained test documentation to ISTQB standards.">
+                    <div class="exp-num">02</div>
+                    <div class="exp-company">Wipro Limited</div>
+                    <div class="exp-role">QA Engineer · Test Automation Engineer</div>
+                    <div class="exp-period">2020 — 2022</div>
+                    <div><span class="exp-badge done">COMPLETED</span></div>
+                </div>
+                <!-- NLC -->
+                <div class="exp-row" data-company="Neyveli Lignite Corporation"
+                    data-role="QA / Software Testing Engineer" data-period="2019 — 2020"
+                    data-metrics="ERP Testing,UAT,Manual QA"
+                    data-bullets="Manual and functional testing for enterprise ERP systems.|Black-box, grey-box, and regression testing for inventory modules.|Documented test cases and UAT sign-off reports for compliance audits.|Supported go-live smoke testing and production verification.">
+                    <div class="exp-num">03</div>
+                    <div class="exp-company">Neyveli Lignite Corp.</div>
+                    <div class="exp-role">QA / Software Testing Engineer</div>
+                    <div class="exp-period">2019 — 2020</div>
+                    <div><span class="exp-badge done">COMPLETED</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Experience Hover Preview -->
+    <div class="exp-preview" id="exp-preview">
+        <div class="exp-preview-company" id="prev-company"></div>
+        <div class="exp-preview-role" id="prev-role"></div>
+        <div class="exp-preview-metrics" id="prev-metrics"></div>
+        <ul class="exp-preview-bullets" id="prev-bullets"></ul>
+    </div>
+
+    <!-- PROJECTS MARQUEE -->
+    <div class="marquee-wrap slow" style="background:var(--bg-2)">
+        <div class="marquee-track slow">
+            <span class="marquee-item" style="color:var(--text)">↳ Projects<span class="marquee-sep"></span></span>
+            <span class="marquee-item">ROOK — AI Test Platform<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Education CRM QA<span class="marquee-sep"></span></span>
+            <span class="marquee-item">EV Mobile App QA<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Automotive IVI Testing<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Relux CMS QA<span class="marquee-sep"></span></span>
+            <span class="marquee-item" style="color:var(--text)">↳ Projects<span class="marquee-sep"></span></span>
+            <span class="marquee-item">ROOK — AI Test Platform<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Education CRM QA<span class="marquee-sep"></span></span>
+            <span class="marquee-item">EV Mobile App QA<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Automotive IVI Testing<span class="marquee-sep"></span></span>
+            <span class="marquee-item">Relux CMS QA<span class="marquee-sep"></span></span>
+        </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="sec-label">Regression Suite</div>
+            <h2 class="sec-title">Projects</h2>
+            <p class="sec-sub">From self-healing AI platforms to enterprise QA engagements — shipped and tested.</p>
+
+            <!-- ROOK Featured -->
+            <div class="rook-block reveal">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:1rem;flex-wrap:wrap">
+                    <div>
+                        <div class="rook-logo">ROOK</div>
+                        <div class="rook-sub">AI-Powered Self-Healing Test Automation Platform</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem">
+                        <span
+                            style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.25rem 0.65rem;background:rgba(155,123,255,0.12);color:#B99AFF;border:1px solid rgba(155,123,255,0.2);border-radius:5px">●
+                            PRIVATE BETA</span>
+                        <span
+                            style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.25rem 0.65rem;background:rgba(91,141,239,0.1);color:#7EB3FF;border:1px solid rgba(91,141,239,0.2);border-radius:5px">FOUNDER</span>
+                    </div>
+                </div>
+                <p class="rook-desc-p">ROOK is the platform I built because I was tired of maintaining flaky tests. When
+                    a locator changes and 40 tests break, a human shouldn't have to fix all 40 — an AI should re-anchor
+                    them. ROOK detects failures, identifies why the locator broke, generates a new stable selector using
+                    Vision AI + DOM analysis, updates the test, and marks it HEALED — without human intervention.</p>
+                <div class="rook-grid">
+                    <div class="rook-feat">
+                        <div class="rook-feat-icon">🔧</div>
+                        <div class="rook-feat-title">Self-Healing Engine</div>
+                        <div class="rook-feat-desc">AI re-anchors broken locators automatically</div>
+                    </div>
+                    <div class="rook-feat">
+                        <div class="rook-feat-icon">👁️</div>
+                        <div class="rook-feat-title">Vision AI</div>
+                        <div class="rook-feat-desc">Screenshot-based element detection as fallback</div>
+                    </div>
+                    <div class="rook-feat">
+                        <div class="rook-feat-icon">⚡</div>
+                        <div class="rook-feat-title">Playwright Generator</div>
+                        <div class="rook-feat-desc">Prompt-to-code: describe a test, get a script</div>
+                    </div>
+                    <div class="rook-feat">
+                        <div class="rook-feat-icon">📊</div>
+                        <div class="rook-feat-title">Dashboard & Reports</div>
+                        <div class="rook-feat-desc">Real-time run status, heal history, coverage</div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                    <a href="#rook" class="btn-dark" style="background:var(--accent-v);color:#fff">↓ Deep Dive into
+                        ROOK</a>
+                    <span
+                        style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;padding:0.45rem 0.85rem;border-radius:99px;border:1px solid rgba(155,123,255,0.2);color:#B99AFF;display:flex;align-items:center">Python
+                        · Playwright · OpenAI · FastAPI · React</span>
+                </div>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="proj-header-row reveal" style="transition-delay:0.1s">
+                <span>Project</span>
+                <span>Type</span>
+                <span>Tech</span>
+                <span>Highlights</span>
+            </div>
+            <div class="proj-row reveal" style="transition-delay:0.15s">
+                <div class="proj-name">Education CRM Platform</div>
+                <div><span class="proj-type-tag">Fintech · QA</span></div>
+                <div class="proj-stack-tags"><span>Playwright</span><span>Postman</span><span>JMeter</span></div>
+                <div class="proj-desc-sm">800+ automated cases · 500 concurrent users</div>
+            </div>
+            <div class="proj-row reveal" style="transition-delay:0.2s">
+                <div class="proj-name">Relux CMS</div>
+                <div><span class="proj-type-tag">CMS · QA</span></div>
+                <div class="proj-stack-tags"><span>Selenium</span><span>REST Assured</span><span>GitHub Actions</span>
+                </div>
+                <div class="proj-desc-sm">87% faster build check · 150+ API endpoints</div>
+            </div>
+            <div class="proj-row reveal" style="transition-delay:0.25s">
+                <div class="proj-name">Relux EV App</div>
+                <div><span class="proj-type-tag">Mobile · QA</span></div>
+                <div class="proj-stack-tags"><span>Appium</span><span>Python</span><span>BrowserStack</span></div>
+                <div class="proj-desc-sm">350+ mobile cases · Android + iOS</div>
+            </div>
+            <div class="proj-row reveal" style="transition-delay:0.3s">
+                <div class="proj-name">Automotive Infotainment System</div>
+                <div><span class="proj-type-tag">Embedded · QA</span></div>
+                <div class="proj-stack-tags"><span>Manual Testing</span><span>JIRA</span><span>Embedded QA</span></div>
+                <div class="proj-desc-sm">HMI Testing · Integration Testing</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOK DEEP DIVE -->
+    <section class="section" id="rook">
+        <div class="container">
+            <div class="sec-label">System.Architecture</div>
+            <h2 class="sec-title">Inside ROOK</h2>
+            <p class="sec-sub">How the self-healing pipeline works — from test failure to autonomous recovery.</p>
+            <div class="pipeline reveal">
+                <div class="pipe-step">
+                    <div class="pipe-icon blue">🧪</div>
+                    <div class="pipe-title">Test Runs</div>
+                    <div class="pipe-desc">Playwright executes suite via ROOK runner</div>
+                </div>
+                <div class="pipe-arrow">→</div>
+                <div class="pipe-step">
+                    <div class="pipe-icon red">✗</div>
+                    <div class="pipe-title">Failure Detected</div>
+                    <div class="pipe-desc">Locator stale / selector broken / timeout</div>
+                </div>
+                <div class="pipe-arrow">→</div>
+                <div class="pipe-step">
+                    <div class="pipe-icon amber">🔧</div>
+                    <div class="pipe-title">AI Analysis</div>
+                    <div class="pipe-desc">DOM snapshot + screenshot sent to healing engine</div>
+                </div>
+                <div class="pipe-arrow">→</div>
+                <div class="pipe-step">
+                    <div class="pipe-icon violet">👁️</div>
+                    <div class="pipe-title">Locator Repair</div>
+                    <div class="pipe-desc">Vision AI + LLM generates new stable selector</div>
+                </div>
+                <div class="pipe-arrow">→</div>
+                <div class="pipe-step">
+                    <div class="pipe-icon green">✓</div>
+                    <div class="pipe-title">HEALED</div>
+                    <div class="pipe-desc">Test reruns, passes, selector updated in codebase</div>
+                </div>
+            </div>
+            <!-- ROOK Console -->
+            <div class="hero-console reveal" style="max-width:680px;margin-bottom:2.5rem">
+                <div class="console-header">
+                    <span class="console-dot red"></span>
+                    <span class="console-dot yellow"></span>
+                    <span class="console-dot green"></span>
+                    <span class="console-title">rook — bash — 80x24</span>
+                </div>
+                <div class="console-body" id="console-body"></div>
+                <div class="console-footer">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <span style="color:var(--accent-g)" id="console-summary">Initializing ROOK...</span>
+                        <span style="color:var(--text-muted)" id="console-coverage-pct">0%</span>
+                    </div>
+                    <div class="coverage-bar">
+                        <div class="coverage-fill" id="coverage-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tech Stack -->
+            <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:2rem"
+                class="reveal">
+                <h3 style="font-size:1rem;font-weight:600;margin-bottom:1.5rem;color:var(--text)">Technical Stack</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+                    <div>
+                        <div class="skill-group-title">Backend</div>
+                        <div class="skill-chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span
+                                class="chip">PostgreSQL</span><span class="chip">Redis</span></div>
+                    </div>
+                    <div>
+                        <div class="skill-group-title">AI Engine</div>
+                        <div class="skill-chips"><span class="chip" style="color:var(--accent-v)">OpenAI
+                                GPT-4o</span><span class="chip" style="color:var(--accent-v)">Vision AI</span><span
+                                class="chip" style="color:var(--accent-v)">LangChain</span></div>
+                    </div>
+                    <div>
+                        <div class="skill-group-title">Frontend & Runner</div>
+                        <div class="skill-chips"><span class="chip">React</span><span
+                                class="chip">Playwright</span><span class="chip">Docker</span><span
+                                class="chip">AWS</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Roadmap -->
+            <h3 style="font-size:1rem;font-weight:600;margin-bottom:0.5rem;color:var(--text)">Roadmap</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">Where ROOK is going</p>
+            <div class="roadmap reveal">
+                <div class="roadmap-card">
+                    <div class="roadmap-phase">Phase 1 · MVP</div>
+                    <div class="roadmap-title" style="color:var(--accent-g)">✓ Foundation</div>
+                    <ul class="roadmap-items">
+                        <li class="done">Self-healing locator engine</li>
+                        <li class="done">Playwright test runner integration</li>
+                        <li class="done">Dashboard with run history</li>
+                        <li class="done">Allure-compatible reports</li>
+                        <li class="done">REST API for CI/CD integration</li>
+                    </ul>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-phase">Phase 2 · Beta</div>
+                    <div class="roadmap-title" style="color:var(--accent-a)">↺ In Progress</div>
+                    <ul class="roadmap-items">
+                        <li class="done">Prompt-to-test Playwright generator</li>
+                        <li class="in-progress">Vision AI element detection</li>
+                        <li class="in-progress">Multi-browser parallel execution</li>
+                        <li>Slack / Teams notifications</li>
+                        <li>GitHub PR status checks</li>
+                    </ul>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-phase">Phase 3 · Enterprise</div>
+                    <div class="roadmap-title" style="color:var(--accent-v)">→ Planned</div>
+                    <ul class="roadmap-items">
+                        <li>Multi-framework support (Selenium, Cypress)</li>
+                        <li>Team collaboration & role management</li>
+                        <li>AI test coverage recommendations</li>
+                        <li>On-premise deployment option</li>
+                        <li>SOC2 compliance logging</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="section" id="achievements">
+        <div class="container">
+            <div class="sec-label">Metrics · Passed</div>
+            <h2 class="sec-title" style="color:#111">By the Numbers</h2>
+            <p class="sec-sub" style="color:#777">Every number here comes from real work — no invented stats.</p>
+            <div class="ach-grid">
+                <div class="ach-card reveal">
+                    <div class="ach-number counter" data-target="6070" data-suffix="+" style="color:var(--accent)">0+
+                    </div>
+                    <div class="ach-label">Test Cases</div>
+                    <div class="ach-desc">Executed and maintained across all engagements</div>
+                </div>
+                <div class="ach-card reveal" style="transition-delay:0.1s">
+                    <div class="ach-number counter" data-target="40" data-suffix="%" style="color:#27AE60">0%</div>
+                    <div class="ach-label">Coverage Gain</div>
+                    <div class="ach-desc">Automation coverage improvement at Foyer Technology</div>
+                </div>
+                <div class="ach-card reveal" style="transition-delay:0.2s">
+                    <div class="ach-number counter" data-target="25" data-suffix="%" style="color:var(--accent-v)">0%
+                    </div>
+                    <div class="ach-label">Faster Resolution</div>
+                    <div class="ach-desc">Bug resolution time reduced via shift-left practices</div>
+                </div>
+                <div class="ach-card reveal">
+                    <div class="ach-number counter" data-target="100" data-suffix="%" style="color:var(--accent-a)">0%
+                    </div>
+                    <div class="ach-label">RTM Traceability</div>
+                    <div class="ach-desc">Every requirement traced to a test, no gaps</div>
+                </div>
+                <div class="ach-card reveal" style="transition-delay:0.1s">
+                    <div class="ach-number counter" data-target="4" data-suffix="+" style="color:var(--accent)">0+</div>
+                    <div class="ach-label">Years Experience</div>
+                    <div class="ach-desc">Enterprise QA delivery across 3 organisations</div>
+                </div>
+                <div class="ach-card reveal" style="transition-delay:0.2s">
+                    <div class="ach-number counter" data-target="35" data-suffix="%" style="color:#27AE60">0%</div>
+                    <div class="ach-label">Manual Effort Saved</div>
+                    <div class="ach-desc">At Wipro via Selenium automation framework</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certifications">
+        <div class="container">
+            <div class="sec-label">Verified · Certified</div>
+            <h2 class="sec-title">Certifications</h2>
+            <p class="sec-sub">Professional credentials validating expertise in QA, automation, and cloud.</p>
+            <div class="cert-grid">
+                <div class="cert-card reveal">
+                    <div class="cert-icon" style="background:rgba(52,211,153,0.1)">📄</div>
+                    <div class="cert-title">ISTQB Foundation Level</div>
+                    <div class="cert-issuer">International Software Testing Qualifications Board</div>
+                    <div class="cert-year">CTFL · Globally Recognized</div>
+                </div>
+                <div class="cert-card reveal" style="transition-delay:0.1s">
+                    <div class="cert-icon" style="background:rgba(91,141,239,0.1)">☁️</div>
+                    <div class="cert-title">AWS Cloud Practitioner</div>
+                    <div class="cert-issuer">Amazon Web Services</div>
+                    <div class="cert-year">CLF-C02 · Cloud Fundamentals</div>
+                </div>
+                <div class="cert-card reveal" style="transition-delay:0.2s">
+                    <div class="cert-icon" style="background:rgba(155,123,255,0.1)">🎯</div>
+                    <div class="cert-title">Playwright Test Automation</div>
+                    <div class="cert-issuer">Microsoft / Udemy Advanced</div>
+                    <div class="cert-year">End-to-End Automation Expert</div>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon" style="background:rgba(242,184,75,0.1)">🤖</div>
+                    <div class="cert-title">AI-Augmented Testing</div>
+                    <div class="cert-issuer">Self-directed + LLM Testing</div>
+                    <div class="cert-year">Applied · ROOK Platform</div>
+                </div>
+                <div class="cert-card reveal" style="transition-delay:0.1s">
+                    <div class="cert-icon" style="background:rgba(52,211,153,0.1)">🐍</div>
+                    <div class="cert-title">Python for Test Automation</div>
+                    <div class="cert-issuer">Udemy / LinkedIn Learning</div>
+                    <div class="cert-year">pytest · selenium · API testing</div>
+                </div>
+                <div class="cert-card reveal" style="transition-delay:0.2s">
+                    <div class="cert-icon" style="background:rgba(91,141,239,0.1)">⚡</div>
+                    <div class="cert-title">Agile & Scrum Fundamentals</div>
+                    <div class="cert-issuer">Scrum Alliance</div>
+                    <div class="cert-year">Agile QA Practitioner</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY SAMSON -->
+    <section class="section" id="why">
+        <div class="container">
+            <div class="sec-label">Evaluation · Complete</div>
+            <h2 class="sec-title" style="color:#111">Why Samson?</h2>
+            <p class="sec-sub" style="color:#777">Four differentiators that make the hire decision easy.</p>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon" style="background:rgba(91,141,239,0.1)">🎯</div>
+                    <div>
+                        <div class="why-title">End-to-End QA Ownership</div>
+                        <p class="why-desc">I don't just write tests — I own the quality story from sprint planning to
+                            production. Test strategy, automation architecture, CI/CD integration, and release
+                            certification. One engineer, complete coverage.</p>
+                    </div>
+                </div>
+                <div class="why-card reveal" style="transition-delay:0.1s">
+                    <div class="why-icon" style="background:rgba(155,123,255,0.1)">🚀</div>
+                    <div>
+                        <div class="why-title">I Build What I Test With</div>
+                        <p class="why-desc">ROOK isn't a side project for a portfolio — it's a real platform I built
+                            because the problem was real. A QA who builds tooling understands testing at a systems
+                            level, not just a checklist level.</p>
+                    </div>
+                </div>
+                <div class="why-card reveal" style="transition-delay:0.15s">
+                    <div class="why-icon" style="background:rgba(52,211,153,0.1)">📊</div>
+                    <div>
+                        <div class="why-title">Evidence-Driven, Not Intuition-Driven</div>
+                        <p class="why-desc">Every statement ties to a number: 6,070 test cases, 40% coverage gain, 25%
+                            faster resolution, 100% RTM. No fluff. If I say something improved, I know by exactly how
+                            much.</p>
+                    </div>
+                </div>
+                <div class="why-card reveal" style="transition-delay:0.2s">
+                    <div class="why-icon" style="background:rgba(242,184,75,0.1)">🧠</div>
+                    <div>
+                        <div class="why-title">First-Mover on AI Testing</div>
+                        <p class="why-desc">While most QA teams are still figuring out AI testing, I'm already building
+                            an AI-powered QA platform. ROOK's self-healing engine, Vision AI, and prompt-to-test
+                            generator are running code — not concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-big reveal-left">LET'S<br>TALK.</div>
+            <p class="contact-sub reveal">Open to Senior QA, QA Lead, and AI Testing roles. Drop me a message — I
+                respond fast.</p>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <a href="https://wa.me/918248305980" target="_blank" rel="noopener" class="contact-item">
+                        <div class="contact-icon green"><i data-lucide="message-circle"
+                                style="width:17px;height:17px;color:#25D366"></i></div>
+                        <div>
+                            <div class="contact-lbl">WhatsApp</div>
+                            <div class="contact-val">+91 82483 05980</div>
+                        </div>
+                        <i data-lucide="external-link"
+                            style="width:13px;height:13px;color:var(--text-muted);margin-left:auto"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/samsonisaac" target="_blank" rel="noopener" class="contact-item">
+                        <div class="contact-icon blue">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" style="color:var(--accent);">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect width="4" height="12" x="2" y="9" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-lbl">LinkedIn</div>
+                            <div class="contact-val">linkedin.com/in/samsonisaac</div>
+                        </div>
+                        <i data-lucide="external-link"
+                            style="width:13px;height:13px;color:var(--text-muted);margin-left:auto"></i>
+                    </a>
+                    <a href="mailto:samsonisaac1172@gmail.com" class="contact-item">
+                        <div class="contact-icon violet"><i data-lucide="mail"
+                                style="width:17px;height:17px;color:var(--accent-v)"></i></div>
+                        <div>
+                            <div class="contact-lbl">Email</div>
+                            <div class="contact-val">samsonisaac1172@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+918248305980" class="contact-item">
+                        <div class="contact-icon amber"><i data-lucide="phone"
+                                style="width:17px;height:17px;color:var(--accent-a)"></i></div>
+                        <div>
+                            <div class="contact-lbl">Phone</div>
+                            <div class="contact-val">+91 82483 05980</div>
+                        </div>
+                    </a>
+                    <div class="contact-item" style="cursor:default">
+                        <div class="contact-icon" style="background:rgba(255,255,255,0.05)"><i data-lucide="map-pin"
+                                style="width:17px;height:17px;color:var(--text-muted)"></i></div>
+                        <div>
+                            <div class="contact-lbl">Location</div>
+                            <div class="contact-val">Chennai, Tamil Nadu, India</div>
+                        </div>
+                    </div>
+                    <a href="Samson_Isaac_Final_Resume.docx" download class="contact-item"
+                        style="background:rgba(91,141,239,0.06);border-color:rgba(91,141,239,0.15)">
+                        <div class="contact-icon blue"><i data-lucide="download"
+                                style="width:17px;height:17px;color:var(--accent)"></i></div>
+                        <div>
+                            <div class="contact-lbl">Resume</div>
+                            <div class="contact-val" style="color:var(--accent)">Download PDF</div>
+                        </div>
+                        <i data-lucide="arrow-right"
+                            style="width:13px;height:13px;color:var(--accent);margin-left:auto"></i>
+                    </a>
+                </div>
+                <div class="form-wrap reveal" style="transition-delay:0.15s">
+                    <div class="form-title-sm">Send a Message</div>
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group"><label class="form-label" for="fname">Your Name</label><input
+                                type="text" id="fname" class="form-input" placeholder="Jane Smith" required /></div>
+                        <div class="form-group"><label class="form-label" for="femail">Email Address</label><input
+                                type="email" id="femail" class="form-input" placeholder="jane@company.com" required />
+                        </div>
+                        <div class="form-group"><label class="form-label" for="fsubject">Subject</label><input
+                                type="text" id="fsubject" class="form-input" placeholder="QA Lead role opportunity" />
+                        </div>
+                        <div class="form-group"><label class="form-label" for="fmessage">Message</label><textarea
+                                id="fmessage" class="form-textarea" placeholder="Tell me about the opportunity..."
+                                required></textarea></div>
+                        <button type="submit" class="form-submit" id="form-submit-btn">Send Message</button>
+                        <div id="form-success"
+                            style="display:none;margin-top:1rem;padding:0.7rem;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.18);border-radius:8px;font-size:0.82rem;color:var(--accent-g);text-align:center">
+                            ✓ Message sent! Check your inbox — a confirmation email is on the way.</div>
+                        <div id="form-error"
+                            style="display:none;margin-top:1rem;padding:0.7rem;background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:8px;font-size:0.82rem;color:var(--accent-r);text-align:center">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <div class="footer-name">Samson Isaac</div>
+                    <div class="footer-sub">Built with precision · Tested with intent · 6,070+ cases passing</div>
+                </div>
+                <div class="footer-clock">
+                    <div class="footer-clock-label">Chennai, IST</div>
+                    <div id="ist-clock">--:--:--</div>
+                </div>
+                <div class="footer-links">
+                    <a href="https://wa.me/918248305980" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="https://linkedin.com/in/samsonisaac" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:samsonisaac1172@gmail.com">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/918248305980" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px">
+            <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.52 14.12c-.23.65-1.33 1.24-1.84 1.32-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.89-1.25-4.78-4.18-4.93-4.37-.15-.2-1.2-1.6-1.2-3.04 0-1.45.75-2.16 1.02-2.45.27-.3.59-.37.79-.37.2 0 .4.01.57.02.19 0 .44-.07.69.53.26.62.87 2.12.94 2.27.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.69 2.1 1.16 1.04 2.14 1.36 2.44 1.52.3.15.47.13.65-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.15 1.38z" />
+        </svg>
+    </a>
+
+    <!-- BOTTOM DOCK -->
+    <nav id="dock">
+        <div class="dock-logo">SI</div>
+        <a href="#about" class="dock-link">About</a>
+        <a href="#skills" class="dock-link">Skills</a>
+        <a href="#experience" class="dock-link">Experience</a>
+        <a href="#projects" class="dock-link">Projects</a>
+        <a href="#rook" class="dock-link">ROOK</a>
+        <a href="#contact" class="dock-link">Contact</a>
+    </nav>
+
+    <script>
+        /* ─── THEME SWITCHER ─────────────────────────────────── */
+        const themeToggle = document.getElementById('theme-toggle');
+        const darkIcon = document.querySelector('.theme-icon-dark');
+        const lightIcon = document.querySelector('.theme-icon-light');
+
+        function updateThemeIcons(isLight) {
+            if (isLight) {
+                darkIcon.style.display = 'none';
+                lightIcon.style.display = 'block';
+            } else {
+                darkIcon.style.display = 'block';
+                lightIcon.style.display = 'none';
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcons(isLight);
+        });
+
+        // Initialize theme from storage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        } else {
+            updateThemeIcons(false);
+        }
+
+        /* ─── LUCIDE ─────────────────────────────────────────── */
+        lucide.createIcons();
+
+        /* ─── LENIS SMOOTH SCROLL ────────────────────────────── */
+        const lenis = new Lenis({ lerp: 0.075, smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf) }
+        requestAnimationFrame(raf);
+
+        /* ─── GSAP SETUP ─────────────────────────────────────── */
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+        gsap.ticker.lagSmoothing(0);
+
+        /* ─── CUSTOM CURSOR ──────────────────────────────────── */
+        const cur = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        let mouseX = 0, mouseY = 0, follX = 0, follY = 0;
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            cur.style.left = mouseX + 'px';
+            cur.style.top = mouseY + 'px';
+        });
+        function animateFollower() {
+            follX += (mouseX - follX) * 0.1;
+            follY += (mouseY - follY) * 0.1;
+            follower.style.left = follX + 'px';
+            follower.style.top = follY + 'px';
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+        document.querySelectorAll('a,button,.exp-row,.proj-row,.bento-tile,.about-card,.ach-card,.cert-card,.why-card,.rook-feat').forEach(el => {
+            el.addEventListener('mouseenter', () => cur.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cur.classList.remove('hover'));
+        });
+
+        /* ─── SCROLL PROGRESS ────────────────────────────────── */
+        lenis.on('scroll', ({ progress }) => {
+            document.getElementById('scroll-progress').style.width = (progress * 100) + '%';
+        });
+
+        /* ─── HERO TEXT GSAP ENTRANCE ────────────────────────── */
+        gsap.from('#hero-line1', { duration: 1.2, y: 120, opacity: 0, ease: 'power4.out', delay: 0.2 });
+        gsap.from('#hero-line2', { duration: 1.2, y: 120, opacity: 0, ease: 'power4.out', delay: 0.35 });
+        gsap.from('.hero-left-info', { duration: 1, y: 30, opacity: 0, ease: 'power3.out', delay: 0.7 });
+        gsap.from('.hero-right-info', { duration: 1, y: 30, opacity: 0, ease: 'power3.out', delay: 0.85 });
+
+        /* ─── GSAP SCROLL REVEALS ────────────────────────────── */
+        gsap.utils.toArray('.reveal').forEach(el => {
+            gsap.fromTo(el, { y: 40, opacity: 0 }, {
+                y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+                scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+            });
+        });
+        gsap.utils.toArray('.reveal-left').forEach(el => {
+            gsap.fromTo(el, { x: -60, opacity: 0 }, {
+                x: 0, opacity: 1, duration: 1.1, ease: 'power3.out',
+                scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+            });
+        });
+        gsap.utils.toArray('.reveal-scale').forEach(el => {
+            gsap.fromTo(el, { scale: 0.94, opacity: 0 }, {
+                scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out',
+                scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+            });
+        });
+
+        /* ─── EXPERIENCE ROW HOVER PREVIEW ──────────────────── */
+        const preview = document.getElementById('exp-preview');
+        const prevCompany = document.getElementById('prev-company');
+        const prevRole = document.getElementById('prev-role');
+        const prevMetrics = document.getElementById('prev-metrics');
+        const prevBullets = document.getElementById('prev-bullets');
+        let previewActive = false;
+
+        document.querySelectorAll('.exp-row').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                prevCompany.textContent = row.dataset.company || '';
+                prevRole.textContent = row.dataset.role || '';
+                prevMetrics.innerHTML = (row.dataset.metrics || '').split(',').map(m =>
+                    `<span class="exp-metric">${m.trim()}</span>`).join('');
+                prevBullets.innerHTML = (row.dataset.bullets || '').split('|').map(b =>
+                    `<li>${b.trim()}</li>`).join('');
+                preview.classList.add('visible');
+                previewActive = true;
+            });
+            row.addEventListener('mouseleave', () => {
+                preview.classList.remove('visible');
+                previewActive = false;
+            });
+        });
+        document.addEventListener('mousemove', e => {
+            if (!previewActive) return;
+            let left = e.clientX + 24;
+            let top = e.clientY - 80;
+            if (left + 330 > window.innerWidth) left = e.clientX - 340;
+            if (top + 280 > window.innerHeight) top = window.innerHeight - 290;
+            preview.style.left = left + 'px';
+            preview.style.top = top + 'px';
+        });
+
+        /* ─── DOCK ACTIVE LINK ───────────────────────────────── */
+        const sections = document.querySelectorAll('section[id],div[id]');
+        const dockLinks = document.querySelectorAll('.dock-link');
+        lenis.on('scroll', () => {
+            let cur2 = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur2 = s.id });
+            dockLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + cur2) a.classList.add('active');
+            });
+        });
+
+        /* ─── COUNTER ANIMATIONS ─────────────────────────────── */
+        function animCounter(el) {
+            const t = parseInt(el.getAttribute('data-target'));
+            const s = el.getAttribute('data-suffix') || '';
+            let cur3 = 0;
+            const inc = t / 60;
+            const iv = setInterval(() => {
+                cur3 = Math.min(cur3 + inc, t);
+                el.textContent = Math.floor(cur3).toLocaleString() + s;
+                if (cur3 >= t) clearInterval(iv);
+            }, 1800 / 60);
+        }
+        const co = new IntersectionObserver(es => {
+            es.forEach(e => { if (e.isIntersecting) { animCounter(e.target); co.unobserve(e.target) } });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('[data-target]').forEach(el => co.observe(el));
+
+        /* ─── ROOK CONSOLE ───────────────────────────────────── */
+        const CL = [
+            { h: '<span class="c-prompt">$</span> <span class="c-cmd">rook run --suite full --heal --coverage</span>', d: 300 },
+            { h: '<span class="c-dim">&nbsp;&nbsp;Initializing ROOK v1.2.0...</span>', d: 700 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;✓</span> <span class="c-id">auth::test_login</span><span class="c-badge pass">PASSED</span> <span class="c-dim">112ms</span>', d: 1100 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;✓</span> <span class="c-id">auth::test_logout</span><span class="c-badge pass">PASSED</span> <span class="c-dim">89ms</span>', d: 1400 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;✓</span> <span class="c-id">payments::test_checkout</span><span class="c-badge pass">PASSED</span> <span class="c-dim">234ms</span>', d: 1700 },
+            { h: '<span class="c-fail">&nbsp;&nbsp;✗</span> <span class="c-id">payments::test_refund</span><span class="c-badge fail">FAILED</span> <span class="c-dim">locator stale</span>', d: 2100 },
+            { h: '<span class="c-heal">&nbsp;&nbsp;↻</span> <span class="c-id">payments::test_refund</span><span class="c-badge heal">HEALING</span> <span class="c-dim">AI re-anchoring...</span>', d: 2600 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;✓</span> <span class="c-id">payments::test_refund</span><span class="c-badge healed">HEALED</span> <span class="c-dim">301ms</span>', d: 3500 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;✓</span> <span class="c-id">api::test_wallet_balance</span><span class="c-badge pass">PASSED</span> <span class="c-dim">143ms</span>', d: 4100 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;✓</span> <span class="c-id">kyc::test_document_upload</span><span class="c-badge pass">PASSED</span> <span class="c-dim">389ms</span>', d: 4400 },
+            { h: '<span class="c-dim">&nbsp;&nbsp;────────────────────────</span>', d: 4700 },
+            { h: '<span class="c-pass">&nbsp;&nbsp;6,070 passed · 0 skipped · 1 healed · 0 failed</span>', d: 5000 }
+        ];
+        const CB = document.getElementById('console-body');
+        const CS = document.getElementById('console-summary');
+        const CP = document.getElementById('console-coverage-pct');
+        const CF = document.getElementById('coverage-fill');
+        function runConsole() {
+            CB.innerHTML = ''; CS.textContent = 'Initializing ROOK...';
+            CS.style.color = 'var(--text-muted)'; CF.style.transition = 'none';
+            CF.style.width = '0%'; CP.textContent = '0%';
+            setTimeout(() => { CF.style.transition = 'width 2s cubic-bezier(0.4,0,0.2,1)' }, 100);
+            CL.forEach(l => {
+                setTimeout(() => {
+                    const e = document.createElement('div');
+                    e.className = 'console-line visible';
+                    e.innerHTML = l.h;
+                    CB.appendChild(e); CB.scrollTop = CB.scrollHeight;
+                }, l.d);
+            });
+            setTimeout(() => { CS.textContent = '6,070 passed · 1 healed · 0 failed'; CS.style.color = 'var(--accent-g)' }, 5300);
+            setTimeout(() => {
+                CF.style.width = '92%'; let p = 0;
+                const iv = setInterval(() => { p++; CP.textContent = p + '%'; if (p >= 92) clearInterval(iv) }, 22);
+            }, 5500);
+        }
+        runConsole(); setInterval(runConsole, 14000);
+
+        /* ─── CONTACT FORM ───────────────────────────────────── */
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('form-submit-btn');
+            const success = document.getElementById('form-success');
+            const errBox = document.getElementById('form-error');
+            const name = document.getElementById('fname').value.trim();
+            const email = document.getElementById('femail').value.trim();
+            const subject = document.getElementById('fsubject').value.trim();
+            const message = document.getElementById('fmessage').value.trim();
+
+            // Reset state
+            success.style.display = 'none';
+            errBox.style.display = 'none';
+            btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 0.8s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>Sending...</span>';
+            btn.disabled = true;
+
+            try {
+                const apiEndpoint = window.location.protocol === 'file:' || window.location.hostname === 'localhost'
+                    ? 'http://localhost:5000/send-email'
+                    : '/send-email';
+                const res = await fetch(apiEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, subject, message })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    success.style.display = 'block';
+                    document.getElementById('contact-form').reset();
+                    setTimeout(() => { success.style.display = 'none' }, 6000);
+                } else {
+                    errBox.textContent = '✕ ' + (data.error || 'Something went wrong. Please try again.');
+                    errBox.style.display = 'block';
+                }
+            } catch (err) {
+                errBox.textContent = '✕ Could not reach the email server. Make sure server.py is running (python server.py).';
+                errBox.style.display = 'block';
+            } finally {
+                btn.textContent = 'Send Message';
+                btn.disabled = false;
+            }
+        }
+
+        /* ─── IST LIVE CLOCK ─────────────────────────────────── */
+        function updateClock() {
+            const now = new Date();
+            const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+            const h = String(ist.getHours()).padStart(2, '0');
+            const m = String(ist.getMinutes()).padStart(2, '0');
+            const s = String(ist.getSeconds()).padStart(2, '0');
+            document.getElementById('ist-clock').textContent = `${h}:${m}:${s}`;
+        }
+        updateClock(); setInterval(updateClock, 1000);
+    </script>
+</body>
+
+</html>
